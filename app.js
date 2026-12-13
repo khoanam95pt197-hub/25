@@ -67,7 +67,16 @@ function canvasBlob(){return new Promise(resolve=>canvas.toBlob(resolve,"image/j
 $("captureBtn").addEventListener("click",async()=>{
  if(!stream)return;const d=new Date(),w=video.videoWidth,h=video.videoHeight;
  if(!w||!h){status("Camera chưa sẵn sàng.");return}
- renderFrame(video,w,h,d);const blob=await canvasBlob();showResult(blob);photoMode=true;status("Đã chụp ảnh và đóng dấu thời gian.");
+ renderFrame(video,w,h,d);const blob=await canvasBlob();showResult(blob);photoMode=true;
+ status("Đã chụp ảnh. Đang mở tùy chọn lưu vào thư viện…");
+ // Mobile browsers require user confirmation before writing to Photos/Gallery.
+ const file=new File([blob],`TimeMark_${Date.now()}.jpg`,{type:"image/jpeg"});
+ if(navigator.canShare?.({files:[file]}) && navigator.share){
+   try{await navigator.share({files:[file],title:"Lưu ảnh TimeMark"});status("Hoàn tất chia sẻ. Chọn “Lưu hình ảnh” hoặc “Lưu vào thư viện” nếu được hỏi.");}
+   catch(e){if(e.name!=="AbortError"){download();status("Đã tải ảnh xuống. Trình duyệt không cho phép tự ghi trực tiếp vào thư viện ảnh.");}}
+ }else{
+   download();status("Ảnh đã được tải xuống. Mở tệp vừa tải và chọn lưu vào thư viện ảnh.");
+ }
 });
 $("fileInput").addEventListener("change",e=>{
  const file=e.target.files[0];if(!file)return;const img=new Image(),url=URL.createObjectURL(file),d=new Date();
