@@ -24,9 +24,9 @@
       <canvas id="previewCanvas" aria-label="Xem trước ảnh đóng dấu"></canvas>
       <div id="cameraHint" class="camera-hint">
         <div class="camera-symbol">◎</div>
-        <strong>Sẵn sàng chụp ảnh</strong>
-        <span>Cho phép truy cập camera để bắt đầu</span>
-        <button id="startBtn" class="primary-btn">Mở camera</button>
+        <strong>Đang kết nối camera…</strong>
+        <span>Hãy cho phép trình duyệt truy cập camera khi được hỏi.</span>
+        <button id="retryBtn" class="primary-btn" hidden>Thử mở camera lại</button>
       </div>
       <div class="live-stamp" id="liveStamp">
         <div class="live-time" id="liveTime">14:25</div>
@@ -48,7 +48,7 @@
         <button id="captureBtn" class="capture-btn" disabled aria-label="Chụp ảnh"><span></span></button>
         <button id="downloadBtn" class="download-btn" disabled title="Lưu ảnh">↓<span>Lưu ảnh</span></button>
       </div>
-      <p class="status" id="status">Nhấn “Mở camera” để bắt đầu.</p>
+      <p class="status" id="status">Đang tự động mở camera…</p>
     </section>
 
     <section class="settings-panel" id="settingsPanel" hidden>

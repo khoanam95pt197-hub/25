@@ -18,11 +18,11 @@ async function startCamera(){
   video.style.display="block";canvas.style.display="none";$("cameraHint").hidden=true;
   $("captureBtn").disabled=false;$("switchBtn").disabled=false;$("flashBtn").disabled=false;
   $("cameraLabel").textContent=facing==="environment"?"CAMERA SAU":"CAMERA TRƯỚC";
-  photoMode=false;status("Camera đã sẵn sàng.");
- }catch(e){status("Không mở được camera. Hãy cấp quyền camera và dùng HTTPS.");$("cameraHint").hidden=false}
+  photoMode=false;status("Camera đã sẵn sàng. Anh có thể chụp ảnh.");
+ }catch(e){status("Chưa mở được camera. Hãy cấp quyền camera trong trình duyệt rồi thử lại.");$("cameraHint").hidden=false;$("retryBtn").hidden=false}
 }
 function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
-$("startBtn").addEventListener("click",startCamera);
+$("retryBtn").addEventListener("click",startCamera);
 $("switchBtn").addEventListener("click",()=>{facing=facing==="environment"?"user":"environment";startCamera()});
 $("flashBtn").addEventListener("click",async()=>{
  if(!stream)return;const track=stream.getVideoTracks()[0],caps=track.getCapabilities?.();
@@ -94,4 +94,7 @@ $("settingsBtn").addEventListener("click",()=>$("settingsPanel").hidden=!$("sett
 $("closeSettings").addEventListener("click",()=>$("settingsPanel").hidden=true);
 $("closeResult").addEventListener("click",()=>$("result").hidden=true);
 window.addEventListener("beforeunload",stopCamera);
+// Automatically request camera access as soon as the page opens.
+if(navigator.mediaDevices?.getUserMedia){startCamera();}
+else{status("Camera cần trình duyệt hỗ trợ và trang web HTTPS.");$("cameraHint").hidden=false;$("retryBtn").hidden=false;}
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
