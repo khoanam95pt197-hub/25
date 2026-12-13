@@ -1,0 +1,36 @@
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#101820;--panel:#18232d;--muted:#9aabb8;--accent:#f5bd32}
+body{margin:0;background:var(--bg);color:#f7f9fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit}
+.app{max-width:760px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+.topbar{height:66px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center}.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--accent);color:#17212a;display:grid;place-items:center;font-weight:900}
+.brand strong{display:block;font-size:15px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.icon-btn{background:#25323d;border-radius:12px;width:42px;height:42px;font-size:20px}
+.camera-wrap{position:relative;width:100%;aspect-ratio:4/5;background:#080d12;border-radius:18px;overflow:hidden;border:1px solid #2d3a45}
+#video,#previewCanvas{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;display:none}
+#previewCanvas{object-fit:contain;background:#080d12}
+.camera-hint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:20px}
+.camera-hint strong{color:#fff}.camera-hint span{font-size:13px}.camera-symbol{font-size:58px;color:#647785}
+.primary-btn{background:var(--accent);color:#17212a;font-weight:800;border-radius:12px;padding:13px 18px}
+.camera-hint .primary-btn{margin-top:10px}
+.live-stamp{position:absolute;left:15px;bottom:16px;display:flex;align-items:center;gap:11px;text-shadow:0 2px 5px #000,0 1px 2px #000;pointer-events:none}
+.live-time{font-size:clamp(38px,11vw,68px);font-weight:500;line-height:1;letter-spacing:-2px}
+.stamp-separator{height:65px;width:3px;background:var(--accent)}
+.live-date{display:flex;flex-direction:column;gap:5px;font-size:clamp(13px,3.6vw,19px)}.live-date strong{font-weight:500}.live-date span{font-size:.95em}
+.camera-label{position:absolute;right:12px;top:12px;background:#0008;padding:6px 9px;border-radius:6px;font-size:10px;letter-spacing:1px;color:#fff}
+.controls{padding:14px 2px 8px}.control-row{display:flex;gap:8px}.secondary-btn{background:#263440;border:1px solid #3a4a57;border-radius:11px;padding:11px 10px;font-size:14px;flex:1}.secondary-btn span{font-size:12px}
+button:disabled{opacity:.38;cursor:not-allowed}
+.capture-row{display:flex;align-items:center;justify-content:space-around;margin:22px 0 12px}
+.capture-btn{width:76px;height:76px;border-radius:50%;background:#fff;border:5px solid #a8b2ba;display:grid;place-items:center;box-shadow:0 0 0 4px #ffffff20}
+.capture-btn span{width:57px;height:57px;border-radius:50%;background:#fff;border:2px solid #27343e}
+.gallery-btn,.download-btn{display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;color:#dce4ea;font-size:25px;min-width:75px}.gallery-btn span,.download-btn span{font-size:11px;color:var(--muted)}
+.status{text-align:center;color:var(--muted);font-size:12px;min-height:18px}
+.settings-panel,.result{background:var(--panel);border:1px solid #30404c;border-radius:16px;padding:16px;margin:12px 0}
+.panel-head,.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panel-head button,.result-head button{background:transparent;color:var(--muted)}
+.toggle-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2a3944;font-size:14px}
+.toggle-line input{accent-color:var(--accent);width:20px;height:20px}
+.field{display:block;font-size:13px;color:#c7d2da;margin-top:14px}.field input,.field select{display:block;width:100%;margin-top:7px;background:#0f1921;border:1px solid #3b4b57;color:#fff;border-radius:9px;padding:11px}
+.fine-print{font-size:11px;line-height:1.5;color:var(--muted)}
+.result img{width:100%;border-radius:10px;display:block}.result-actions{display:flex;gap:8px;margin-top:12px}.result-actions button{flex:1}
+footer{text-align:center;color:#657784;font-size:10px;padding:15px 0 22px}
+@media(min-width:600px){.app{padding-left:22px;padding-right:22px}.camera-wrap{aspect-ratio:4/3}.live-stamp{left:24px;bottom:22px}}

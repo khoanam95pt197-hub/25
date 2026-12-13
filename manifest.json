@@ -1,0 +1,11 @@
+{
+  "name":"TimeMark Camera",
+  "short_name":"TimeMark",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#101820",
+  "theme_color":"#101820",
+  "description":"Chụp ảnh có đóng dấu ngày giờ tự động",
+  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

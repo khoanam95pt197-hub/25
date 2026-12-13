@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TimeMark">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>TimeMark Camera</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">TM</span><div><strong>TimeMark Camera</strong><small>Chụp ảnh đóng dấu thời gian</small></div></div>
+      <button id="settingsBtn" class="icon-btn" aria-label="Cài đặt">⚙</button>
+    </header>
+
+    <section class="camera-wrap">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="previewCanvas" aria-label="Xem trước ảnh đóng dấu"></canvas>
+      <div id="cameraHint" class="camera-hint">
+        <div class="camera-symbol">◎</div>
+        <strong>Sẵn sàng chụp ảnh</strong>
+        <span>Cho phép truy cập camera để bắt đầu</span>
+        <button id="startBtn" class="primary-btn">Mở camera</button>
+      </div>
+      <div class="live-stamp" id="liveStamp">
+        <div class="live-time" id="liveTime">14:25</div>
+        <div class="stamp-separator"></div>
+        <div class="live-date"><strong id="liveDate">07 Tháng 12, 2026</strong><span id="liveDay">Chủ Nhật</span></div>
+      </div>
+      <div class="camera-label" id="cameraLabel">CAMERA</div>
+    </section>
+
+    <section class="controls">
+      <div class="control-row">
+        <button id="switchBtn" class="secondary-btn" disabled>⇄ <span>Đổi camera</span></button>
+        <button id="flashBtn" class="secondary-btn" disabled>⚡ <span>Flash</span></button>
+        <button id="gpsBtn" class="secondary-btn">⌖ <span>GPS: Tắt</span></button>
+      </div>
+      <div class="capture-row">
+        <label class="gallery-btn" for="fileInput" title="Chọn ảnh có sẵn">▧<span>Thư viện</span></label>
+        <input id="fileInput" type="file" accept="image/*" hidden>
+        <button id="captureBtn" class="capture-btn" disabled aria-label="Chụp ảnh"><span></span></button>
+        <button id="downloadBtn" class="download-btn" disabled title="Lưu ảnh">↓<span>Lưu ảnh</span></button>
+      </div>
+      <p class="status" id="status">Nhấn “Mở camera” để bắt đầu.</p>
+    </section>
+
+    <section class="settings-panel" id="settingsPanel" hidden>
+      <div class="panel-head"><strong>Tùy chỉnh dấu thời gian</strong><button id="closeSettings">✕</button></div>
+      <label class="toggle-line"><span>Hiển thị ngày giờ</span><input id="showDate" type="checkbox" checked></label>
+      <label class="toggle-line"><span>Hiển thị GPS (nếu đã bật)</span><input id="showGps" type="checkbox" checked></label>
+      <label class="field">Tên địa điểm / ghi chú <input id="noteInput" type="text" maxlength="60" placeholder="Ví dụ: Phòng QC - HPS"></label>
+      <label class="field">Kích thước dấu thời gian
+        <select id="stampSize"><option value="normal">Tiêu chuẩn</option><option value="large">Lớn</option><option value="small">Nhỏ</option></select>
+      </label>
+      <p class="fine-print">Thời gian được lấy từ đồng hồ của điện thoại tại thời điểm chụp. GPS chỉ hoạt động khi anh cấp quyền vị trí.</p>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <div class="result-head"><strong>Ảnh vừa chụp</strong><button id="closeResult">Đóng</button></div>
+      <img id="resultImage" alt="Ảnh đã đóng dấu thời gian">
+      <div class="result-actions"><button id="saveResult" class="primary-btn">Tải ảnh về điện thoại</button><button id="shareResult" class="secondary-btn">Chia sẻ</button></div>
+    </section>
+    <footer>TimeMark Camera · Ảnh được xử lý ngay trên thiết bị</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
